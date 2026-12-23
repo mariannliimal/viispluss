@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Viispluss Paigaldus - kleebiste ja kilede paigaldus</title>
+  <meta name="description" content="Viispluss Paigaldus OÜ: kleebiste ja kilede paigaldus fassaadidele, klaasile, seintele ja ustele." />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
@@ -2081,6 +2082,7 @@
     </address>
   </div>
   <form class="paring-vorm" id="paring" data-saatmine="" novalidate>
+    <div hidden><label>Jäta tühjaks <input type="text" name="veebiaadress" tabindex="-1" autocomplete="off"></label></div>
     <fieldset>
       <legend>Mis pinnale?</legend>
       <div class="valikud">
@@ -2359,7 +2361,7 @@
     const viga = $('#pind-viga'), failiViga = $('#faili-viga'), valmis = $('.paring-valmis'), kopeeri = $('#kopeeri');
     const sisend = $('#failid'), ala = $('.failid-ala'), read = $('.failid-read'), juhis = $('#paring-juhis');
     const nupp = $('button[type=submit] .gb-surface');
-    const PIIR = 20 * 1024 * 1024;
+    const PIIR = 15 * 1024 * 1024;
     const LUBATUD = /\.(jpe?g|png|webp|gif|heic|heif|avif|tiff?|bmp|pdf|ai|eps|svg)$/i;
     let failid = [];
 
@@ -2404,7 +2406,7 @@
       [...uued].forEach(f => {
         if (failid.some(g => g.name === f.name && g.size === f.size)) return;
         if (!LUBATUD.test(f.name)) vead.push(f.name + ': seda failitüüpi ei saa lisada.');
-        else if (failid.reduce((s, g) => s + g.size, f.size) > PIIR) vead.push(f.name + ': failid kokku võivad olla kuni 20 MB.');
+        else if (failid.reduce((s, g) => s + g.size, f.size) > PIIR) vead.push(f.name + ': failid kokku võivad olla kuni 15 MB.');
         else failid.push(f);
       });
       failiViga.textContent = vead.join(' ');

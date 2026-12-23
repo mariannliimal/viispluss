@@ -11,6 +11,7 @@ Eelvaade: https://mariannliimal.github.io/viispluss/
 | `index.html` | Tekstid, lehe ülesehitus ja skriptid |
 | `toon.css`, `stiil.css` | Värvid, kiri, nupud ja paigutus |
 | `images/` | Fotod |
+| `saada.php`, `.user.ini` | Päringuvormi saatmine PHP-ga serveris |
 | `logo.svg` | Logo |
 | `Epilogue-Regular.woff`, `Epilogue-Regular.woff2` | Kirjafailid |
 
@@ -24,7 +25,7 @@ Domeen viisplusspaigaldus.ee on Zone.ee-s.
 
 1. Vajuta siin lehel rohelist nuppu **Code** ja vali **Download ZIP**.
 2. Paki fail lahti.
-3. Tee veebimajutuses praegusest lehest varukoopia.
+3. Tee varukoopia: tõsta kogu praeguse lehe sisu, ka `.htaccess`, juurkausta kõrvale kausta `vana-leht`.
 4. Laadi tabelis nimetatud failid ja kaust `images` veebimajutuse juurkausta (Zone'is tavaliselt `htdocs`). `index.html` peab olema otse juurkaustas.
 5. Ava viisplusspaigaldus.ee ja kontrolli.
 
@@ -42,6 +43,6 @@ Nii ei ole vaja DNS-kirjeid muuta ja e-post töötab edasi nagu enne.
 
 ## Päringuvorm
 
-Praegu avab vorm külastaja meiliprogrammi valmis kirjaga ja failid lisab ta kirjale ise.
+Eelvaates avab vorm külastaja meiliprogrammi valmis kirjaga ja failid lisab ta kirjale ise.
 
-Et päring ja failid läheksid otse teele, on vaja serveris saatmisskripti või vormiteenust. Selle aadress käib failis `index.html` vormi atribuuti `data-saatmine`. Vorm saadab sinna väljad `pind`, `laius`, `korgus`, `kirjeldus`, `kontakt` ja failid nimega `failid[]` (POST, multipart/form-data).
+Oma PHP-ga veebimajutuses läheb päring koos failidega otse teele: lae üles ka `saada.php` ja `.user.ini` ning kirjuta failis `index.html` vormi atribuudi `data-saatmine=""` asemele `data-saatmine="saada.php"`. Päringute aadress on faili `saada.php` alguses. Failid võivad kokku olla kuni 15 MB. GitHub Pagesis PHP ei tööta.
