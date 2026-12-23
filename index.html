@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Viis+ Paigaldus — Kleebiste paigalduse ekspert</title>
+  <title>Viispluss Paigaldus - kleebiste ja kilede paigaldus</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
@@ -412,11 +412,20 @@
       animation: heroFadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.28s both;
     }
     .hero h1 em { font-style: normal; color: var(--teal-bright); }
+    .hero-glass-card::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      left: -160px; bottom: -120px;
+      width: min(960px, 130%); height: 440px;
+      background: radial-gradient(closest-side, rgba(0,20,19,0.62) 0%, rgba(0,20,19,0.5) 45%, transparent 100%);
+      pointer-events: none;
+    }
     .hero-sub {
-      font-size: clamp(0.95rem, 1.2vw, 1.05rem);
-      color: rgba(255,255,255,0.38);
-      max-width: 460px;
-      line-height: 1.7;
+      font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+      color: #ffffff;
+      max-width: 540px;
+      line-height: 1.55;
       margin-bottom: 48px;
       animation: heroFadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.52s both;
     }
@@ -428,21 +437,14 @@
       flex-wrap: wrap;
       animation: heroFadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.72s both;
     }
-    /* Ghost button in hero — dark teal so it reads on the light fade zone */
+    /* Teine nupp avaekraanil: valge, et tumedal taustal loetav oleks */
     .hero .btn-ghost {
-      color: var(--teal-on-light);
-      background: rgba(4,122,113,0.06);
+      color: #ffffff;
+      background: rgba(0,20,19,0.35);
     }
-    .hero .btn-ghost .btn-ghost-border {
-      background: rgba(4,122,113,0.55);
-    }
-    .hero .btn-ghost:hover {
-      color: var(--teal-dark);
-      background: rgba(4,122,113,0.12);
-    }
-    .hero .btn-ghost:hover .btn-ghost-border {
-      background: rgba(4,122,113,0.90);
-    }
+    .hero .btn-ghost .btn-ghost-border { background: rgba(255,255,255,0.6); }
+    .hero .btn-ghost:hover { color: #ffffff; background: rgba(255,255,255,0.16); }
+    .hero .btn-ghost:hover .btn-ghost-border { background: #ffffff; }
 
     /* ── HERO GLASS DECORATION ── */
     .hero-decoration {
@@ -957,21 +959,19 @@
     .portfolio-item {
       position: relative;
       overflow: hidden;
-      cursor: pointer;
       background: var(--bg-card);
       border-radius: 12px;
     }
     .portfolio-item img {
+      position: absolute; inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.6s ease, filter 0.4s ease;
-      filter: brightness(0.85) saturate(0.9);
+      transition: transform 0.6s ease;
     }
     .portfolio-item:hover img {
       transform: scale(1.04);
-      filter: brightness(1) saturate(1.05);
     }
     /* Overlay label — always visible at bottom, lifts on hover */
     .portfolio-item-label {
@@ -1008,12 +1008,11 @@
     .portfolio-item-a {
       grid-column: 1;
       grid-row: 1;
-      min-height: 380px;
+      aspect-ratio: 3 / 2;
     }
     .portfolio-item-b {
       grid-column: 2;
       grid-row: 1;
-      min-height: 380px;
     }
     .portfolio-bottom {
       grid-column: 1 / -1;
@@ -1023,7 +1022,8 @@
       gap: 14px;
     }
     .portfolio-bottom .portfolio-item {
-      min-height: 260px;
+      aspect-ratio: 3 / 2;
+      min-width: 0;
     }
 
     /* ── STATEMENT ── */
@@ -1440,29 +1440,17 @@
       margin: 28px 0 36px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 32px;
     }
     .selling-point {
       display: flex;
       align-items: flex-start;
-      gap: 14px;
+      gap: 24px;
     }
-    .sp-icon {
-      flex-shrink: 0;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: rgba(29,232,212,0.10);
-      border: 1px solid rgba(29,232,212,0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--teal-bright);
-      margin-top: 1px;
-    }
-    .sp-icon svg { width: 17px; height: 17px; }
+    .sp-icon { flex-shrink: 0; width: 48px; height: 48px; margin-left: -6px; color: var(--teal-bright); }
+    .sp-icon svg { width: 100%; height: 100%; display: block; }
     .sp-text {
-      font-size: 0.88rem;
+      font-size: 1rem;
       line-height: 1.6;
       color: rgba(255,255,255,0.78);
     }
@@ -1648,6 +1636,7 @@
     /* ── EXPLORE / SERVICES ── */
     .explore {
       background: #ffffff;
+      scroll-margin-top: 48px;
       padding: 80px 48px 120px;
     }
 
@@ -1694,106 +1683,67 @@
       border-color: rgba(29,232,212,0.55);
     }
 
-    /* 3 cards in a horizontal row */
+    /* Teenuste fotode toon: must-valge lehe värviga, hiire all või vajutades värviline. Projektide fotod on alati värvilised */
+    .service-photo, .portfolio-item { position: relative; isolation: isolate; }
+    .portfolio-item img { transition: transform 0.6s ease; }
+    .service-photo img {
+      filter: grayscale(1) contrast(1.05);
+      transition: transform 0.6s ease, filter 0.5s ease;
+    }
+    .service-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: #047a71;
+      mix-blend-mode: color;
+      opacity: 0.4;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+    .portfolio-item-label { z-index: 2; }
+    .is-color img { filter: none; }
+    .is-color::after { opacity: 0; }
+    @media (hover: hover) {
+      .service:hover .service-photo img { filter: none; }
+      .service:hover .service-photo::after { opacity: 0; }
+    }
+
+    /* Teenused: foto, pealkiri ja tekst otse valgel pinnal */
     .services-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      flex: 1;
+      gap: 64px 32px;
     }
-
-    /* Behance-style card: photo on top, content below */
-    .service-card-v2[data-glow] {
-      --backdrop: rgb(3, 40, 35);
-      --backup-border: rgba(29,232,212,0.18);
-      --border: 3;
-      --radius: 18;
-      --size: 220;
-      --spread: 35;
-      overflow: visible;
+    .service { display: block; color: #1a2e2c; text-decoration: none; }
+    .service-photo {
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      border-radius: 12px;
+      margin-bottom: 16px;
     }
-    .service-card-v2[data-glow]:hover {
-      --backup-border: rgba(29,232,212,0.52);
-      --backdrop: rgb(4, 52, 46);
+    .service-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
     }
-    .service-card-v2 {
-      /* no background/border here — let [data-glow] own them via --backdrop/--backup-border */
-      border-radius: 18px;
-      display: flex;
-      flex-direction: column;
-      text-decoration: none;
-      color: #ffffff;
-      cursor: pointer;
+    .service:hover .service-photo img { transform: scale(1.03); }
+    .service:focus-visible { outline: 2px solid #047a71; outline-offset: 8px; border-radius: 12px; }
+    .service h3 {
+      font-family: 'Epilogue', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #02403a;
+      margin: 0 0 8px;
     }
-
-    /* Small photo placeholder inside each card */
-    .sc-photo {
-      height: 160px;
-      background: linear-gradient(160deg,
-        rgba(29,232,212,0.12) 0%,
-        rgba(4,122,113,0.22) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: rgba(29,232,212,0.30);
-      /* clip photo to card's rounded top corners since card is overflow:visible */
-      border-radius: 17px 17px 0 0;
-    }
-    .sc-photo svg { width: 32px; height: 32px; }
-
-    /* Card body */
-    .sc-body {
-      padding: 20px 20px 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 8px;
-    }
-    .sc-number {
-      font-size: 0.62rem;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(29,232,212,0.65);
-    }
-    .sc-body h3 {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #ffffff;
-      line-height: 1.3;
+    .service p {
+      font-size: 1rem;
+      line-height: 1.55;
+      max-width: 46ch;
       margin: 0;
     }
-    .sc-body p {
-      font-size: 0.75rem;
-      line-height: 1.6;
-      color: rgba(255,255,255,0.50);
-      margin: 0;
-      flex: 1;
-    }
-    .sc-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255,255,255,0.07);
-    }
-    .sc-tag {
-      font-size: 0.62rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: rgba(29,232,212,0.65);
-    }
-    .sc-arrow {
-      width: 28px; height: 28px;
-      border: 1px solid rgba(29,232,212,0.22);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      transition: border-color 0.2s;
-    }
-    .service-card-v2:hover .sc-arrow { border-color: var(--teal-bright); }
-    .sc-arrow svg { width: 10px; height: 10px; color: var(--teal-bright); }
 
     .explore-card .ticker-wrap {
       border-top-color: rgba(29,232,212,0.10);
@@ -1935,9 +1885,11 @@
       .portfolio-header .btn-ghost { width: 100%; justify-content: center; }
       .explore-header { margin-bottom: 32px; }
       .portfolio-grid { grid-template-columns: 1fr; }
-      .portfolio-item-a, .portfolio-item-b { grid-column: 1; grid-row: auto; min-height: 260px; }
-      .portfolio-bottom { grid-template-columns: 1fr; }
-      .portfolio-bottom .portfolio-item { min-height: 220px; }
+      .portfolio-item-a, .portfolio-item-b { grid-column: 1; grid-row: auto; min-height: 0; }
+      .portfolio-item-a { aspect-ratio: 3 / 2; }
+      .portfolio-item-b { aspect-ratio: 1 / 1; }
+      .portfolio-bottom { grid-template-columns: 1fr; grid-row: auto; }
+      .portfolio-bottom .portfolio-item { min-height: 0; }
     }
     @media (max-width: 560px) {
       .surfaces-grid { grid-template-columns: 1fr; }
@@ -1947,6 +1899,8 @@
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
+  <link rel="stylesheet" href="toon.css?v=4" id="toon">
+  <link rel="stylesheet" href="stiil.css?v=15">
 </head>
 <body>
 
@@ -1957,11 +1911,11 @@
   <div class="nav-aurora-shape nav-aurora-shape-2"></div>
   <div class="nav-aurora-shape nav-aurora-shape-3"></div>
   <header class="header">
-    <a href="#" class="nav-logo-link"><img src="logo.svg" alt="Viis+ Paigaldus" class="nav-logo-img"></a>
+    <a href="#" class="nav-logo-link"><img src="logo.svg" alt="Viispluss Paigaldus" class="nav-logo-img"></a>
     <nav class="nav-links">
       <a href="#teenused" class="nav-link-item">Teenused</a>
       <a href="#projektid" class="nav-link-item">Projektid</a>
-      <a href="#meist" class="nav-link-item">Meist</a>
+      <a href="#tookaik" class="nav-link-item">Töö käik</a>
       <a href="#kontakt" class="nav-link-item">Kontakt</a>
     </nav>
     <div class="nav-cta-col">
@@ -1977,9 +1931,9 @@
 <div class="mobile-menu" id="mobileMenu">
   <a href="#teenused" class="mobile-menu-link">Teenused</a>
   <a href="#projektid" class="mobile-menu-link">Projektid</a>
-  <a href="#meist" class="mobile-menu-link">Meist</a>
+  <a href="#tookaik" class="mobile-menu-link">Töö käik</a>
   <a href="#kontakt" class="mobile-menu-link">Kontakt</a>
-  <a href="#kontakt" class="glow-btn mobile-menu-cta"><span class="gb-surface">Küsi pakkumist ↗</span></a>
+  <a href="#kontakt" class="glow-btn mobile-menu-cta"><span class="gb-surface">Küsi pakkumist</span></a>
 </div>
 
 <!-- HERO -->
@@ -1995,331 +1949,181 @@
   <div class="hero-cursor-light"></div>
 
   <div class="hero-glass-card">
-    <p class="hero-eyebrow">Viis+ Kleebiste Agentuur</p>
-    <h1>Me loome maailma, mida iga ettevõte saab visuaalselt jagada – ohutult ja <em>ilusalt.</em></h1>
+    <h1>Me loome maailma, mida iga ettevõte saab visuaalselt jagada&nbsp;– ohutult ja <em>ilusalt.</em></h1>
     <p class="hero-sub">
-      Fassaadikleebistest kontorikujunduseni — paigaldame professionaalselt,
+      Fassaadikleebistest kontorikujunduseni. Paigaldame professionaalselt,
       arvestame iga pinna eripäraga ja anname teie ruumile uue näo.
     </p>
     <div class="hero-actions">
       <a href="#kontakt" class="glow-btn">
         <span class="gb-surface">
           Küsi pakkumist
-          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
         </span>
       </a>
-      <a href="#teenused" class="btn-ghost">Vaata teenuseid</a>
+      <a href="#teenused" class="btn-ghost"><span class="gb-surface">Vaata teenuseid</span></a>
     </div>
   </div>
 
 </section>
 
-<!-- EXPLORE / SERVICES -->
-<section class="explore" id="teenused">
-  <div class="explore-card">
-    <div class="explore-body">
-      <div class="explore-right">
-
-        <div class="explore-header">
-          <div class="explore-header-left">
-            <p class="section-eyebrow">Teenused</p>
-            <h2 class="section-title">Disainist paigalduseni</h2>
-            <p class="section-body">Pakume terviklikku kleebiste paigaldusteenust — alates fassaadigraafika suurformaadist kuni peenete kontoriklaasi kujundusteni.</p>
-          </div>
-        </div>
-
-        <div class="services-grid">
-
-          <a href="#kontakt" class="service-card-v2" data-glow>
-            <div data-glow-inner></div>
-            <div class="sc-photo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            </div>
-            <div class="sc-body">
-              <span class="sc-number">01</span>
-              <h3>Fassaadid</h3>
-              <p>Suuremõõdulised ja mustrilised fassaadikleebised, valgusreklaami ülekleepimine, perfokleebised kaupluste akendel.</p>
-              <div class="sc-footer">
-                <span class="sc-tag">Fassaad</span>
-                <div class="sc-arrow">
-                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M4 2h6v6"/></svg>
-                </div>
-              </div>
-            </div>
-          </a>
-
-          <a href="#kontakt" class="service-card-v2" data-glow>
-            <div data-glow-inner></div>
-            <div class="sc-photo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            </div>
-            <div class="sc-body">
-              <span class="sc-number">02</span>
-              <h3>Sise- ja kontorikujundus</h3>
-              <p>Kontoripindade kujunduselemendid, kontoriklaaside katmine mattkilega ning koosolekuruumi tekstid.</p>
-              <div class="sc-footer">
-                <span class="sc-tag">Kontor</span>
-                <div class="sc-arrow">
-                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M4 2h6v6"/></svg>
-                </div>
-              </div>
-            </div>
-          </a>
-
-          <a href="#kontakt" class="service-card-v2" data-glow>
-            <div data-glow-inner></div>
-            <div class="sc-photo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            </div>
-            <div class="sc-body">
-              <span class="sc-number">03</span>
-              <h3>Infoedastus ja reklaam</h3>
-              <p>Selgitavad piktogrammid seintel ning suureformaadilise valgusreklaami ülekleepimine.</p>
-              <div class="sc-footer">
-                <span class="sc-tag">Reklaam</span>
-                <div class="sc-arrow">
-                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M4 2h6v6"/></svg>
-                </div>
-              </div>
-            </div>
-          </a>
-
-          <a href="#kontakt" class="service-card-v2" data-glow>
-            <div data-glow-inner></div>
-            <div class="sc-photo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            </div>
-            <div class="sc-body">
-              <span class="sc-number">04</span>
-              <h3>Eraprojektid ja erilahendused</h3>
-              <p>Mustriga kleebised ustele eraprojektide raames. Arvestame aluspinna eripära ja kleebise kasutuseaga.</p>
-              <div class="sc-footer">
-                <span class="sc-tag">Erilahendus</span>
-                <div class="sc-arrow">
-                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M4 2h6v6"/></svg>
-                </div>
-              </div>
-            </div>
-          </a>
-
-        </div>
-
-        <div class="explore-btn-row">
-          <a href="#kontakt" class="glow-btn"><span class="gb-surface">Küsi pakkumist ↗</span></a>
-        </div>
-
+<!-- TEENUSED: kileplaadid, mis lähevad kerides üksteise peale (js: virn) -->
+<section class="virn" id="teenused" aria-labelledby="virn-pealkiri">
+  <div class="virn-lava">
+    <article class="plaat plaat-roheline">
+      <div class="plaat-riba">
+        <h3><button type="button">Fassaadid</button></h3>
+        <p>Suuremõõdulised ja mustrilised kleebised fassaadile, valgusreklaam ja perfokleebised kaupluste akendel.</p>
       </div>
+      <div class="plaat-foto">
+        <img src="./images/foto-lehv.jpg" alt="Punane lint ja lehv kleebisena hotelli klaasfassaadil" style="object-position:50% 38%">
+        <h2 class="section-title virn-pealkiri" id="virn-pealkiri">Disainist paigalduseni</h2>
+      </div>
+    </article>
+    <article class="plaat plaat-valge">
+      <div class="plaat-riba">
+        <h3><button type="button">Sise- ja kontorikujundus</button></h3>
+        <p>Kontoriklaaside katmine mattkilega, kujunduselemendid seintel ja koosolekuruumi tekstid.</p>
+      </div>
+      <div class="plaat-foto">
+        <img src="./images/foto-laine.jpg" alt="Kontori klaassein valgete ja kollase lainetava joonega" style="object-position:50% 30%">
+      </div>
+    </article>
+    <article class="plaat plaat-sinine">
+      <div class="plaat-riba">
+        <h3><button type="button">Infoedastus ja reklaam</button></h3>
+        <p>Suunaviidad ja piktogrammid seintel, suureformaadiline valgusreklaam.</p>
+      </div>
+      <div class="plaat-foto">
+        <img src="./images/foto-kolm.jpg" alt="Suur korruse number 3 betoonseinal" style="object-position:58% 44%">
+      </div>
+    </article>
+    <article class="plaat plaat-must">
+      <div class="plaat-riba">
+        <h3><button type="button">Eraprojektid ja erilahendused</button></h3>
+        <p>Suured kujundused seintele, mustriga kleebised ustele ja klaasile. Arvestame pinna eripära ja kleebise kasutusiga.</p>
+      </div>
+      <div class="plaat-foto">
+        <img src="./images/foto-korvpallur.jpg" alt="Kontori sinine sein suure korvpalluri ja oranžide joontega" style="object-position:50% 30%">
+        <a href="#kontakt" class="glow-btn virn-nupp"><span class="gb-surface">Küsi pakkumist</span></a>
+      </div>
+    </article>
+  </div>
+</section>
 
-    </div>
+<!-- TEHTUD TÖÖD -->
+<section class="tood" id="projektid">
+  <h2 class="section-title">Veel tehtud töid</h2>
+  <div class="tood-read">
+    <figure>
+      <img src="./images/foto-fassaad.jpg" alt="Suuremõõduline logo punasel fassaadil, paigaldus tõstukilt" width="1600" height="1067" loading="lazy">
+      <figcaption><strong>W.EG Eesti</strong>Logo hoone fassaadil, kleebis profiilplekil</figcaption>
+    </figure>
+    <figure>
+      <img src="./images/foto-poder.jpg" alt="Valge joonega põder sinistel ustel ja seinal" width="1600" height="1067" loading="lazy">
+      <figcaption><strong>Superministeerium</strong>Joonistus üle uste ja seina, kontuurkleebis</figcaption>
+    </figure>
+    <figure>
+      <img src="./images/foto-pakiautomaat.jpg" alt="Pakiautomaat ja aknad sinise ja valge geomeetrilise mustriga" width="1600" height="1067" loading="lazy">
+      <figcaption><strong>Pakendikeskus</strong>Pakiautomaat ja aknad, kujundatud kleebised</figcaption>
+    </figure>
+    <figure>
+      <img src="./images/foto-puit.jpg" alt="Hotelli fuajee seinad heleda puidumustriga kilega" width="1600" height="1067" loading="lazy">
+      <figcaption><strong>Radisson Blu</strong>Hotelli fuajee seinad, puidumustriga kile</figcaption>
+    </figure>
+    <figure>
+      <img src="./images/foto-toad.jpg" alt="Fotomustriga toanumbrid ja suunaviit hotelli koridoris" width="1600" height="1067" loading="lazy">
+      <figcaption><strong>Citybox Tallinn</strong>Toanumbrid ja viidad, seinakleebised</figcaption>
+    </figure>
   </div>
 </section>
 
 <!-- EXPERTISE -->
-<div class="expertise" id="meist">
+<div class="expertise" id="tookaik">
   <div class="expertise-left">
-    <p class="section-eyebrow">Meie tugevus</p>
-    <h2 class="section-title">Eriteadmised paigaldusel</h2>
+    <h2 class="section-title">Kuidas töö käib</h2>
 
-    <ul class="selling-points">
-      <li class="selling-point">
-        <span class="sp-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.663 17h4.673M12 3v1m6.364 1.636-.707.707M21 12h-1M4 12H3m3.343-5.657-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-        </span>
-        <span class="sp-text">Me ei müü lihtsalt kleebiseid, vaid <strong>mõtleme kaasa</strong>. Aitame luua disaini ning anname nõu materjalide, paigutuse ja pindade osas.</span>
+    <ol class="sammud">
+      <li class="samm">
+        <span class="sp-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 39l2.6-9.4L32.5 8.7a4.2 4.2 0 0 1 5.9 0l.9.9a4.2 4.2 0 0 1 0 5.9L18.4 36.4z"/><path d="M29 12.2l6.8 6.8M26 39h13"/></svg></span>
+        <div><h3>Räägime läbi</h3><p>Aitame luua disaini ning anname nõu materjali, paigutuse ja pinna osas.</p></div>
       </li>
-      <li class="selling-point">
-        <span class="sp-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-        </span>
-        <span class="sp-text">Teame, millised lahendused toimivad ja millised <strong>materjalid kestavad</strong>. See teadmine säästab teie aega ja raha.</span>
+      <li class="samm">
+        <span class="sp-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 33L33 6l9 9-27 27z"/><path d="M12 27l4 4M18 21l6 6M24 15l4 4M30 9l6 6"/></svg></span>
+        <div><h3>Mõõdame</h3><p>Vaatame pinna üle ja valime kleebise selle eripära ning soovitud kasutusea järgi.</p></div>
       </li>
-      <li class="selling-point">
-        <span class="sp-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-        </span>
-        <span class="sp-text"><strong>Partnerlus algusest lõpuni</strong> — esimesest eskiisist kuni lõpliku paigalduseni — et saavutada koos parim tulemus.</span>
+      <li class="samm">
+        <span class="sp-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8l17 9-17 9-17-9z"/><path d="M7 24l17 9 17-9M7 31l17 9 17-9"/></svg></span>
+        <div><h3>Paigaldame</h3><p>Valmistame pinna ette ja paneme kleebise paika. Fassaadil tõstukilt, siseruumides redelilt.</p></div>
       </li>
-      <li class="selling-point">
-        <span class="sp-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.318 6.318a4.5 4.5 0 0 0 0 6.364L12 20.364l7.682-7.682a4.5 4.5 0 0 0-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 0 0-6.364 0z"/></svg>
-        </span>
-        <span class="sp-text">Läheneme <strong>väärtuspõhiselt</strong> — kliendikesksus on meie igapäevatöö vundament.</span>
+      <li class="samm">
+        <span class="sp-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M16 24.5l5.6 5.6L32.5 18.5"/></svg></span>
+        <div><h3>Kontrollime</h3><p>Vaatame servad, nurgad ja ühenduskohad üle, enne kui töö teile üle anname.</p></div>
       </li>
-    </ul>
-
-    <a href="#kontakt" class="btn-ghost">Tutvu meeskonnaga →</a>
+    </ol>
   </div>
   <div class="expertise-right">
     <div class="er-shape er-shape-1"></div>
     <div class="er-shape er-shape-2"></div>
     <div class="er-shape er-shape-3"></div>
-    <div class="expertise-stat">
-      <div class="expertise-stat-num">200+</div>
-      <div class="expertise-stat-label">Edukalt lõpetatud projekti</div>
-    </div>
-    <div class="expertise-stat">
-      <div class="expertise-stat-num">8 a</div>
-      <div class="expertise-stat-label">Kogemust kleebiste paigaldusel</div>
-    </div>
-    <div class="expertise-stat">
-      <div class="expertise-stat-num">100%</div>
-      <div class="expertise-stat-label">Kliendirahulolu garantii</div>
-    </div>
+    <img class="expertise-photo" src="./images/foto-paigaldaja.jpg" alt="Viispluss Paigalduse töötaja katab hotelli fuajee seina puidumustriga kilega" loading="lazy" />
   </div>
 </div>
 
-<!-- PORTFOLIO -->
-<section class="portfolio" id="projektid">
-  <div class="portfolio-header">
-    <div class="portfolio-header-left">
-      <p class="section-eyebrow">Portfoolio</p>
-      <h2 class="section-title">Tehtud tööd</h2>
-      <p class="section-body">
-        Valik meie teostatud projektidest — fassaadidest kuni kontorikujunduseni.
-      </p>
-    </div>
-    <a href="#kontakt" class="btn-ghost">Vaata kõiki projekte →</a>
+<!-- PÄRING. data-saatmine: aadress, mis võtab vormi koos failidega vastu (POST, multipart).
+     Tühjana koostab vorm kirja kliendi meiliprogrammi ja failid lisab klient sinna ise. -->
+<section class="cta-band paring" id="kontakt">
+  <div class="paring-vasak">
+    <h2>Küsi pakkumist</h2>
+    <p>Pakkumise jaoks piisab kolmest asjast: mis pind, kui suur ja üks foto. Kui täpset mõõtu veel ei ole, sobib ka ligikaudne.</p>
+    <address>
+      <a href="tel:+37253937988">+372 5393 7988</a>
+      <a href="mailto:info@viisplusspaigaldus.ee">info@viisplusspaigaldus.ee</a>
+    </address>
   </div>
-
-  <div class="portfolio-grid">
-
-    <!-- Row 1: large left + tall right -->
-    <div class="portfolio-item portfolio-item-a">
-      <img src="./images/project-1.jpg" alt="Fassaadikleebised — mustrilised perfokleebised hoone fassaadil" loading="lazy" />
-      <div class="portfolio-item-label">
-        <span class="portfolio-label-tag">Fassaad · Perfokleebis</span>
-        <span class="portfolio-label-title">Mustrilised fassaadikleebised büroohoonele</span>
+  <form class="paring-vorm" id="paring" data-saatmine="" novalidate>
+    <fieldset>
+      <legend>Mis pinnale?</legend>
+      <div class="valikud">
+          <label class="valik"><input type="radio" name="pind" value="Fassaad"><span>Fassaad</span></label>
+          <label class="valik"><input type="radio" name="pind" value="Aken või klaas"><span>Aken või klaas</span></label>
+          <label class="valik"><input type="radio" name="pind" value="Sein"><span>Sein</span></label>
+          <label class="valik"><input type="radio" name="pind" value="Uks"><span>Uks</span></label>
+          <label class="valik"><input type="radio" name="pind" value="Muu pind"><span>Muu pind</span></label>
       </div>
+      <p class="viga" id="pind-viga" role="alert" hidden>Valige pind, siis saame teha õige pakkumise.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Kui suur? <span>Ligikaudu, meetrites</span></legend>
+      <div class="moot">
+        <label><span>Laius</span><input type="text" inputmode="decimal" name="laius" autocomplete="off"></label>
+        <label><span>Kõrgus</span><input type="text" inputmode="decimal" name="korgus" autocomplete="off"></label>
+      </div>
+    </fieldset>
+    <label class="kirjeldus"><span>Mida soovite?</span><textarea name="kirjeldus" rows="3"></textarea></label>
+    <div class="failid">
+      <p class="failid-silt" id="failid-silt">Foto ja failid <span>Pinnast foto, kujundus või logo</span></p>
+      <label class="failid-ala">
+        <input type="file" id="failid" multiple accept="image/*,.heic,.pdf,.ai,.eps,.svg" aria-labelledby="failid-silt">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 31V9M15 18l9-9 9 9M8 31v8h32v-8"/></svg>
+        <span><strong>Valige failid</strong> <span class="ainult-hiir">või lohistage need siia</span></span>
+      </label>
+      <ul class="failid-read" aria-live="polite"></ul>
+      <p class="viga" id="faili-viga" role="alert" hidden></p>
     </div>
-
-    <div class="portfolio-item portfolio-item-b">
-      <img src="./images/project-2.jpg" alt="Messiboks — suurformaatgraafika näitusele" loading="lazy" />
-      <div class="portfolio-item-label">
-        <span class="portfolio-label-tag">Välireklaam · Suurformaat</span>
-        <span class="portfolio-label-title">Suurformaatgraafika messiboksile</span>
-      </div>
+    <label class="kirjeldus kontaktrida" hidden><span>Teie e-post või telefon</span><input type="text" name="kontakt"></label>
+    <div class="paring-lopp">
+      <button type="submit" class="glow-btn"><span class="gb-surface">Koosta kiri</span></button>
+      <p id="paring-juhis">Avaneb teie meiliprogramm valmis kirjaga.</p>
     </div>
-
-    <!-- Row 2: three equal -->
-    <div class="portfolio-bottom">
-
-      <div class="portfolio-item">
-        <img src="./images/project-3.jpg" alt="Kontoriklaas mattkilega — privaatsuskile kontorile" loading="lazy" />
-        <div class="portfolio-item-label">
-          <span class="portfolio-label-tag">Kontor · Mattkile</span>
-          <span class="portfolio-label-title">Kontoriklaaside katmine mattkilega</span>
-        </div>
-      </div>
-
-      <div class="portfolio-item">
-        <img src="./images/project-4.jpg" alt="Siseruumi kleebised — seina- ja uksegraafika" loading="lazy" />
-        <div class="portfolio-item-label">
-          <span class="portfolio-label-tag">Siseruumi kujundus</span>
-          <span class="portfolio-label-title">Seina- ja uksegraafika teeninduspinnale</span>
-        </div>
-      </div>
-
-      <div class="portfolio-item">
-        <img src="./images/project-5.jpg" alt="Suurformaatgraafika — bränditud kleebised väliskonstruktsioonile" loading="lazy" />
-        <div class="portfolio-item-label">
-          <span class="portfolio-label-tag">Brändikleebised · Väliruum</span>
-          <span class="portfolio-label-title">Täisbränditud suurformaatgraafika</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- STATEMENT -->
-<section class="statement">
-  <div class="st-shape st-shape-1"></div>
-  <div class="st-shape st-shape-2"></div>
-  <div class="st-shape st-shape-3"></div>
-  <h2>Kujundame ruume,<br>mis <em>räägivad</em><br>teie brändist.</h2>
-  <p>
-    Kleebiseid paigaldatakse mitmesugustele pindadele, lähtudes kleebise
-    kasutuseast ja arvestades aluspinna eriomadustega. Meie kogemus
-    tagab kestva tulemuse.
-  </p>
-  <a href="#kontakt" class="glow-btn">
-    <span class="gb-surface">Alusta projekti ↗</span>
-  </a>
-</section>
-
-<!-- TRUST / TESTIMONIALS -->
-<section class="trust">
-  <div class="tr-shape tr-shape-1"></div>
-  <div class="tr-shape tr-shape-2"></div>
-  <div class="tr-shape tr-shape-3"></div>
-  <div class="trust-header">
-    <p class="section-eyebrow">Usaldus</p>
-    <h2 class="section-title">Mida meie kliendid ütlevad</h2>
-  </div>
-  <div class="testimonials-grid">
-    <div class="testimonial" data-glow>
-      <div data-glow-inner></div>
-      <p class="testimonial-text">
-        Viis+ tegi meie uue kontori klaasidele mattkilekatte täpselt nii,
-        nagu me soovisime. Töö oli kiire, puhas ja tulemus ületas ootused.
-        Soovitame igale ettevõttele.
-      </p>
-      <div class="testimonial-author">
-        <span class="testimonial-name">Kristjan Mägi</span>
-        <span class="testimonial-role">Tegevjuht, TechHub OÜ</span>
-      </div>
-    </div>
-    <div class="testimonial" data-glow>
-      <div data-glow-inner></div>
-      <p class="testimonial-text">
-        Fassaadigraafika paigaldus läks ladusamalt kui loodetud — meeskond
-        oli professionaalne ja arvestas kõigi pinnaeriomadustega. Tulemus
-        on silmatorkav ja vastupidav.
-      </p>
-      <div class="testimonial-author">
-        <span class="testimonial-name">Liisa Tamm</span>
-        <span class="testimonial-role">Turundusmanager, Retail Group AS</span>
-      </div>
-    </div>
-    <div class="testimonial" data-glow>
-      <div data-glow-inner></div>
-      <p class="testimonial-text">
-        Meie kaupluse aknaperfokleebised said täpselt sellise mustri, mida
-        tahtsime — osaliselt läbipaistev, samas brändiga kooskõlas. Väga
-        rahule jäime koostööga.
-      </p>
-      <div class="testimonial-author">
-        <span class="testimonial-name">Marek Oja</span>
-        <span class="testimonial-role">Omanik, Studio Nord</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA BAND -->
-<section class="cta-band" id="kontakt">
-  <h2>Võta meiega<br><em>ühendust.</em></h2>
-  <div style="display:flex; flex-direction:column; gap:16px; min-width:300px;">
-    <p style="color:#1a3330; font-size:0.95rem; line-height:1.65; max-width:380px;">
-      Saada meile oma projekti kirjeldus ja me võtame teiega ühendust
-      ühe tööpäeva jooksul.
-    </p>
-    <div style="display:flex; gap:12px; flex-wrap:wrap;">
-      <a href="mailto:info@viisplus.ee" class="glow-btn">
-        <span class="gb-surface">Kirjuta meile ↗</span>
-      </a>
-      <a href="tel:+3725000000" class="btn-ghost">
-        +372 500 0000
-      </a>
-    </div>
-  </div>
+    <p class="paring-valmis" role="status" hidden>Kiri peaks nüüd olema avatud. Kui ei ole, <button type="button" id="kopeeri">kopeerige kirja tekst</button> ja saatke see aadressile info@viisplusspaigaldus.ee.</p>
+  </form>
 </section>
 
 <!-- FOOTER -->
 <footer>
   <div class="footer-top">
     <div class="footer-brand">
-      <img src="logo.svg" alt="Viis+ Paigaldus" class="footer-logo-img">
+      <img src="logo.svg" alt="Viispluss Paigaldus" class="footer-logo-img">
       <p class="footer-tagline">
         Professionaalne kleebiste paigaldus fassaadidele, kontoritele
         ja erilahenduste projektidele üle Eesti.
@@ -2338,7 +2142,7 @@
       <div class="footer-col">
         <h5>Ettevõte</h5>
         <ul>
-          <li><a href="#meist">Meist</a></li>
+          <li><a href="#tookaik">Töö käik</a></li>
           <li><a href="#projektid">Projektid</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
         </ul>
@@ -2346,23 +2150,15 @@
       <div class="footer-col">
         <h5>Kontakt</h5>
         <ul>
-          <li><a href="mailto:info@viisplus.ee">info@viisplus.ee</a></li>
-          <li><a href="tel:+3725000000">+372 500 0000</a></li>
-          <li><a href="#">Tallinn, Eesti</a></li>
+          <li><a href="mailto:info@viisplusspaigaldus.ee">info@viisplusspaigaldus.ee</a></li>
+          <li><a href="tel:+37253937988">+372 5393 7988</a></li>
+          <li><span class="footer-aadress">Helgi tee 14, Peetri alevik</span></li>
         </ul>
       </div>
     </div>
   </div>
   <div class="footer-bottom">
-    <span class="footer-copy">©2026 Viis+ Paigaldus OÜ</span>
-    <div class="footer-social">
-      <a href="#" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.35-1.85 3.58 0 4.25 2.36 4.25 5.43l.02 6.31zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-      </a>
-      <a href="#" aria-label="Facebook">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.27h3.32l-.53 3.49h-2.79V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
-      </a>
-    </div>
+    <span class="footer-copy">© 2026 Viispluss Paigaldus OÜ</span>
   </div>
 </footer>
 
@@ -2373,7 +2169,7 @@
     const header = document.getElementById('siteHeader');
     const update = () => {
       if (window.scrollY > 60) {
-        header.style.background = '#012624';
+        header.style.background = 'var(--header-bg, #012624)';
         header.classList.add('scrolled');
       } else {
         header.style.background = 'transparent';
@@ -2479,53 +2275,6 @@
     });
   })();
 
-  // Statement section — cursor parallax on aurora blobs
-  (function () {
-    const section = document.querySelector('section.statement');
-    const blobs   = Array.from(section ? section.querySelectorAll('.st-shape') : []);
-    if (!section || !blobs.length) return;
-
-    // Each blob travels at a different speed/direction for depth
-    const factors = [
-      { x:  0.90, y:  0.70 },   // shape-1 top-left  — fast follow
-      { x: -0.75, y: -0.80 },   // shape-2 bottom-right — counter drift
-      { x:  0.55, y:  0.95 },   // shape-3 centre     — cross drift
-    ];
-
-    const lerp  = (a, b, t) => a + (b - a) * t;
-    const EASE  = 0.06;
-
-    let targetX = 0, targetY = 0;
-    let curX    = blobs.map(() => 0);
-    let curY    = blobs.map(() => 0);
-    let rafId   = null;
-
-    function tick() {
-      let still = true;
-      blobs.forEach((blob, i) => {
-        const tx = targetX * factors[i].x;
-        const ty = targetY * factors[i].y;
-        curX[i] = lerp(curX[i], tx, EASE);
-        curY[i] = lerp(curY[i], ty, EASE);
-        blob.style.translate = `${curX[i].toFixed(2)}px ${curY[i].toFixed(2)}px`;
-        if (Math.abs(curX[i] - tx) > 0.1 || Math.abs(curY[i] - ty) > 0.1) still = false;
-      });
-      rafId = still ? null : requestAnimationFrame(tick);
-    }
-
-    section.addEventListener('pointermove', (e) => {
-      const r = section.getBoundingClientRect();
-      targetX  = e.clientX - r.left - r.width  / 2;
-      targetY  = e.clientY - r.top  - r.height / 2;
-      if (!rafId) rafId = requestAnimationFrame(tick);
-    }, { passive: true });
-
-    section.addEventListener('pointerleave', () => {
-      targetX = 0; targetY = 0;
-      if (!rafId) rafId = requestAnimationFrame(tick);
-    });
-  })();
-
   // HoverButton — cursor-tracking radial glow
   (function () {
     document.querySelectorAll('.glow-btn').forEach(btn => {
@@ -2553,6 +2302,166 @@
       };
       btn.addEventListener('mouseenter', setPos);
       btn.addEventListener('mousemove',  setPos);
+    });
+  })();
+
+  // Teenuste virn: lava seisab paigal, plaadid paigaldatakse kerides üksteise peale
+  (function () {
+    const virn = document.querySelector('.virn');
+    if (!virn || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const lava = virn.querySelector('.virn-lava');
+    const plaadid = [...virn.querySelectorAll('.plaat')];
+    const fotod = plaadid.map(p => p.querySelector('img'));
+    virn.classList.add('on-virn');
+
+    let samm = 1, algus = 0, praegu = null, raf = null;
+    const moot = () => {
+      samm = innerHeight * 0.48;
+      virn.style.height = lava.offsetHeight + samm * (plaadid.length - 1) + samm * 0.35 + 'px';
+      algus = virn.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(lava).top);
+      kaima();
+    };
+    const siht = () => Math.max(0, Math.min(plaadid.length - 1, (scrollY - algus) / samm));
+    const joonista = () => {
+      plaadid.forEach((p, i) => {
+        const k = i ? Math.max(0, Math.min(1, praegu - i + 1)) : 1;      // 0 all ootel, 1 paigas
+        const peal = Math.max(0, Math.min(1, praegu - i));               // kui palju järgmine katab
+        const jaak = 1 - k;
+        p.style.transform = jaak ? `translate3d(0, ${jaak * 104}%, 0) rotate(${(jaak * 3).toFixed(3)}deg)` : 'none';
+        p.style.visibility = k ? 'visible' : 'hidden';
+        fotod[i].style.transform = `translate3d(0, ${(-peal * 7).toFixed(2)}%, 0) scale(${(1 + jaak * 0.14).toFixed(4)})`;
+      });
+    };
+    const kaadris = () => {
+      const s = siht();
+      praegu = praegu === null ? s : praegu + (s - praegu) * 0.2;
+      if (Math.abs(s - praegu) < 0.001) praegu = s;
+      joonista();
+      raf = praegu === s ? null : requestAnimationFrame(kaadris);
+    };
+    const kaima = () => { if (!raf) raf = requestAnimationFrame(kaadris); };
+
+    addEventListener('scroll', kaima, { passive: true });
+    addEventListener('resize', moot);
+    addEventListener('load', moot);
+    plaadid.forEach((p, i) => p.querySelector('button').addEventListener('click', () => {
+      scrollTo({ top: algus + samm * i + 1, behavior: 'smooth' });
+    }));
+    moot();
+  })();
+
+  // Päring: valikud ja failid. Saatmisaadressiga läheb kõik otse teele, ilma selleta avaneb valmis kiri
+  (function () {
+    const vorm = document.getElementById('paring');
+    if (!vorm) return;
+    const $ = s => vorm.querySelector(s);
+    const saatmine = vorm.dataset.saatmine;
+    const viga = $('#pind-viga'), failiViga = $('#faili-viga'), valmis = $('.paring-valmis'), kopeeri = $('#kopeeri');
+    const sisend = $('#failid'), ala = $('.failid-ala'), read = $('.failid-read'), juhis = $('#paring-juhis');
+    const nupp = $('button[type=submit] .gb-surface');
+    const PIIR = 20 * 1024 * 1024;
+    const LUBATUD = /\.(jpe?g|png|webp|gif|heic|heif|avif|tiff?|bmp|pdf|ai|eps|svg)$/i;
+    let failid = [];
+
+    const maht = b => b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' kB' : (b / 1048576).toFixed(1).replace('.', ',') + ' MB';
+    const juhista = () => {
+      juhis.textContent = saatmine ? 'Failid lähevad päringuga kaasa.'
+        : failid.length ? 'Avaneb teie meiliprogramm valmis kirjaga. Lisage valitud failid enne saatmist ka kirjale.'
+        : 'Avaneb teie meiliprogramm valmis kirjaga.';
+    };
+    const naita = () => {
+      read.querySelectorAll('img').forEach(i => URL.revokeObjectURL(i.src));
+      read.replaceChildren(...failid.map((f, n) => {
+        const li = document.createElement('li');
+        const pilt = document.createElement('span');
+        pilt.className = 'fail-pilt';
+        const laiend = () => { pilt.textContent = f.name.split('.').pop().toUpperCase().slice(0, 4); };
+        if (f.type.startsWith('image/')) {
+          const img = new Image();
+          img.alt = '';
+          img.onerror = laiend;
+          img.src = URL.createObjectURL(f);
+          pilt.append(img);
+        } else laiend();
+        const nimi = document.createElement('span');
+        nimi.className = 'fail-nimi';
+        nimi.textContent = f.name;
+        const suurus = document.createElement('span');
+        suurus.className = 'fail-maht';
+        suurus.textContent = maht(f.size);
+        const ara = document.createElement('button');
+        ara.type = 'button';
+        ara.textContent = 'Eemalda';
+        ara.setAttribute('aria-label', 'Eemalda ' + f.name);
+        ara.addEventListener('click', () => { failid.splice(n, 1); failiViga.hidden = true; naita(); sisend.focus(); });
+        li.append(pilt, nimi, suurus, ara);
+        return li;
+      }));
+      juhista();
+    };
+    const lisa = uued => {
+      const vead = [];
+      [...uued].forEach(f => {
+        if (failid.some(g => g.name === f.name && g.size === f.size)) return;
+        if (!LUBATUD.test(f.name)) vead.push(f.name + ': seda failitüüpi ei saa lisada.');
+        else if (failid.reduce((s, g) => s + g.size, f.size) > PIIR) vead.push(f.name + ': failid kokku võivad olla kuni 20 MB.');
+        else failid.push(f);
+      });
+      failiViga.textContent = vead.join(' ');
+      failiViga.hidden = !vead.length;
+      naita();
+    };
+    sisend.addEventListener('change', () => { lisa(sisend.files); sisend.value = ''; });
+    ['dragenter', 'dragover'].forEach(n => ala.addEventListener(n, e => { e.preventDefault(); ala.classList.add('on-kohal'); }));
+    ['dragleave', 'drop'].forEach(n => ala.addEventListener(n, e => { e.preventDefault(); ala.classList.remove('on-kohal'); }));
+    ala.addEventListener('drop', e => lisa(e.dataTransfer.files));
+
+    if (saatmine) { nupp.textContent = 'Saada päring'; $('.kontaktrida').hidden = false; }
+    juhista();
+
+    const kiri = () => {
+      const d = new FormData(vorm), v = n => (d.get(n) || '').trim();
+      const moot = [v('laius') && 'laius ' + v('laius') + ' m', v('korgus') && 'kõrgus ' + v('korgus') + ' m'].filter(Boolean).join(', ');
+      const read = ['Pind: ' + v('pind'), 'Mõõt: ' + (moot || 'ei tea veel')];
+      if (v('kirjeldus')) read.push('Kirjeldus: ' + v('kirjeldus'));
+      if (failid.length) read.push('Lisatud failid: ' + failid.map(f => f.name).join(', '));
+      return { teema: 'Hinnapäring: ' + v('pind').toLowerCase(), tekst: ['Tere!', '', 'Soovin pakkumist kleebise paigaldusele.', '', ...read].join('\r\n') };
+    };
+    vorm.addEventListener('change', e => { if (e.target.name === 'pind') viga.hidden = true; });
+    vorm.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!new FormData(vorm).get('pind')) {
+        viga.hidden = false;
+        $('[name=pind]').focus();
+        return;
+      }
+      const k = kiri();
+      if (!saatmine) {
+        valmis.hidden = false;
+        location.href = 'mailto:info@viisplusspaigaldus.ee?subject=' + encodeURIComponent(k.teema) + '&body=' + encodeURIComponent(k.tekst);
+        return;
+      }
+      if (!$('[name=kontakt]').value.trim()) {
+        juhis.textContent = 'Lisage e-post või telefon, et saaksime vastata.';
+        $('[name=kontakt]').focus();
+        return;
+      }
+      const d = new FormData(vorm);
+      failid.forEach(f => d.append('failid[]', f, f.name));
+      nupp.textContent = 'Saadan…';
+      try {
+        const vastus = await fetch(saatmine, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+        if (!vastus.ok) throw new Error(vastus.status);
+        vorm.reset(); failid = []; naita();
+        juhis.textContent = 'Aitäh! Päring on saadetud.';
+      } catch (err) {
+        juhis.textContent = 'Saatmine ei õnnestunud. Proovige uuesti või helistage +372 5393 7988.';
+      }
+      nupp.textContent = 'Saada päring';
+    });
+    kopeeri.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(kiri().tekst); kopeeri.textContent = 'tekst on kopeeritud'; }
+      catch (err) { kopeeri.textContent = 'kopeerimine ei õnnestunud'; }
     });
   })();
 </script>

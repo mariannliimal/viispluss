@@ -1,0 +1,119 @@
+/* Tume neoonroheline toon, värvid Arvedi lehelt.
+   Kirjutab üle ainult värvid. Tumeroheline algversioon: ?toon=teal või eemalda see fail index.html-ist. */
+:root {
+  --neon: #72f57c;
+  --must: #010309;
+  --pind: #070d1a;
+  --joon: rgba(160, 185, 235, 0.16);
+  --hall: #a3abb9;
+
+  --bg-deep: var(--must);
+  --bg-card: var(--pind);
+  --bg-card-2: var(--pind);
+  --teal-bright: var(--neon);
+  --teal-mid: var(--neon);
+  --teal-dark: var(--neon);
+  --teal-on-light: var(--neon);
+  --silver-300: var(--hall);
+  --silver-600: #8a93a3;
+  --bg-white: var(--must);
+  --bg-off-white: var(--pind);
+  --text-dark: #ffffff;
+  --text-mid: #d5dae3;
+  --text-soft: var(--hall);
+  --header-bg: rgba(1, 3, 9, 0.94);
+}
+
+/* Päis */
+.nav-aurora-shape-1, .nav-aurora-shape-3 { background: radial-gradient(circle, rgba(114, 245, 124, 0.3) 0%, transparent 70%); }
+.nav-aurora-shape-2 { background: radial-gradient(circle, rgba(40, 80, 170, 0.45) 0%, transparent 72%); }
+.site-header-wrapper.scrolled { box-shadow: 0 1px 0 var(--joon); }
+.nav-link-item { color: rgba(255, 255, 255, 0.75); }
+.nav-link-item:hover { color: #ffffff; }
+.nav-link-item::after { background: var(--neon); }
+.mobile-menu { background: var(--must); }
+
+/* Põhinupp täisroheline, teine nupp valge äärega */
+.glow-btn, .explore-btn-row .glow-btn { background: var(--neon); border-color: var(--neon); }
+.glow-btn { transition: border-color 0.3s, box-shadow 0.3s; }
+.glow-btn:hover, .explore-btn-row .glow-btn:hover { background: var(--neon); border-color: #d6ffd9; box-shadow: 0 0 32px rgba(114, 245, 124, 0.45); }
+/* hiirega kaasa liikuv valgus nupu sees */
+.glow-btn::before { background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, transparent 62%); }
+.gb-surface, .glow-btn:hover .gb-surface { color: var(--must); }
+.btn-ghost, .portfolio .btn-ghost, .cta-band .btn-ghost,
+.btn-ghost:hover, .portfolio .btn-ghost:hover, .cta-band .btn-ghost:hover { color: #ffffff; background: transparent; }
+.btn-ghost .btn-ghost-border, .portfolio .btn-ghost .btn-ghost-border, .cta-band .btn-ghost .btn-ghost-border { background: rgba(255, 255, 255, 0.55); }
+.btn-ghost:hover .btn-ghost-border, .hero .btn-ghost:hover .btn-ghost-border,
+.portfolio .btn-ghost:hover .btn-ghost-border, .cta-band .btn-ghost:hover .btn-ghost-border { background: var(--neon); }
+.btn-ghost-glow { background: var(--neon); }
+.btn-ghost:hover { box-shadow: 0 0 24px rgba(114, 245, 124, 0.28); }
+
+/* Avaekraan: must, vaikne roheline ja sinine kuma */
+.b1 { background: radial-gradient(ellipse at 40% 40%, rgb(70, 190, 84) 0%, rgba(70, 190, 84, 0) 65%); opacity: 0.55; }
+.b2 { background: radial-gradient(ellipse at 50% 50%, rgb(24, 92, 46) 0%, rgba(24, 92, 46, 0) 65%); opacity: 0.7; }
+.b3 { background: radial-gradient(ellipse at 55% 45%, rgb(20, 40, 96) 0%, rgba(20, 40, 96, 0) 65%); }
+.b4 { background: radial-gradient(ellipse at 45% 55%, rgb(18, 52, 104) 0%, rgba(18, 52, 104, 0) 65%); }
+.b5 { background: radial-gradient(ellipse at 50% 50%, rgb(30, 104, 52) 0%, rgba(30, 104, 52, 0) 65%); opacity: 0.6; }
+.hero-cursor-light { filter: hue-rotate(-50deg) brightness(1.6); }
+.hero h1 { color: #ffffff; }
+.hero-glass-card::before { background: radial-gradient(closest-side, rgba(1, 3, 9, 0.6) 0%, rgba(1, 3, 9, 0.48) 45%, transparent 100%); }
+.hero .btn-ghost { background: rgba(1, 3, 9, 0.35); }
+
+/* Teenused */
+.explore { background: var(--must); }
+.explore-header-left .section-title, .service h3 { color: #ffffff; }
+.explore-header-left .section-body, .service, .service p { color: #d5dae3; }
+.service:focus-visible { outline-color: var(--neon); }
+
+/* Fotod: must-valge rohelise varjundiga */
+.service-photo::after { background: var(--neon); opacity: 0.16; }
+.portfolio-item-label { background: linear-gradient(to top, rgba(1, 3, 9, 0.85) 0%, rgba(1, 3, 9, 0.45) 55%, transparent 100%); opacity: 1; }
+
+/* Meist */
+.expertise { background: var(--pind); }
+.expertise-left { border-right-color: var(--joon); }
+.expertise .section-title { color: #ffffff; }
+.sp-text { color: #d5dae3; }
+.expertise-right { background: var(--must); }
+.er-shape-1, .tr-shape-1 { background: radial-gradient(circle, rgba(114, 245, 124, 0.26) 0%, transparent 70%); }
+.er-shape-2, .tr-shape-2 { background: radial-gradient(circle, rgba(40, 80, 170, 0.4) 0%, transparent 72%); }
+.er-shape-3, .tr-shape-3 { background: radial-gradient(circle, rgba(114, 245, 124, 0.12) 0%, transparent 75%); }
+.expertise-stat { background: var(--pind) !important; border-color: var(--joon); }
+.expertise-stat-num { color: var(--neon); }
+.expertise-stat-label { color: #d5dae3; }
+
+/* Tehtud tööd */
+.portfolio { background: var(--must); }
+.portfolio .section-title { color: #ffffff; }
+.portfolio .section-body { color: #d5dae3; }
+.portfolio .portfolio-item { background: var(--pind); }
+
+/* Suur lause */
+.statement { background: var(--pind); }
+.statement h2 em { color: var(--neon); }
+.statement p { color: #d5dae3; }
+.st-shape-1 { background: radial-gradient(circle, rgba(114, 245, 124, 0.24) 0%, transparent 70%); }
+.st-shape-2 { background: radial-gradient(circle, rgba(40, 80, 170, 0.32) 0%, transparent 70%); }
+.st-shape-3 { display: none; }
+
+/* Arvustused */
+.trust { background: var(--must); }
+.trust .section-title { color: #ffffff; }
+[data-glow] { --base: 125; }
+.testimonial[data-glow] {
+  --spread: 0;
+  --backup-border: var(--joon);
+  background-image: radial-gradient(
+    calc(var(--size, 260) * 1px) calc(var(--size, 260) * 1px) at
+    calc(var(--x, 0) * 1px) calc(var(--y, 0) * 1px),
+    rgba(114, 245, 124, 0.14), transparent);
+}
+.testimonial[data-glow]:hover { --backup-border: rgba(114, 245, 124, 0.35); }
+
+/* Kontakt ja jalus */
+.cta-band { background: var(--pind); }
+.cta-band h2 { color: #ffffff; }
+.cta-band h2 em { color: var(--neon); }
+.cta-band p { color: #d5dae3 !important; }
+footer { background: var(--must) !important; border-top-color: var(--joon); }
+.footer-bottom { border-top-color: var(--joon); }
